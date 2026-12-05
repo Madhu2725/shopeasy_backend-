@@ -56,6 +56,9 @@ router.post('/:id/reviews', auth, async (req, res) => {
 
 // Seed sample products
 router.post('/seed', async (req, res) => {
+  if (process.env.NODE_ENV === 'production') {
+    return res.status(404).json({ message: 'Route not found' });
+  }
   try {
     await Product.deleteMany();
     const products = await Product.insertMany([
