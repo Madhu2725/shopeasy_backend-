@@ -40,6 +40,10 @@ const connectDB = async () => {
   console.log('MongoDB connected');
 };
 
+app.get('/', (req, res) =>
+  res.json({ status: 'ok', service: 'ShopEase API', healthCheck: '/api/health' })
+);
+
 // Health check — Render uses this to verify the service is up
 app.get('/api/health', (req, res) =>
   res.json({ status: 'ok', timestamp: new Date(), env: process.env.NODE_ENV || 'development' })
